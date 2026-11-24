@@ -1,0 +1,38 @@
+<p align="center">
+  <img src="https://github.com/Lampadion/Graphics/raw/refs/heads/main/icons/app/lampadion.svg" width="96"/>
+</p>
+
+<h1 align="center">Lampadion</h1>
+
+<p align="center">
+	Extended Unicode input for many languages and purposes
+</p>
+
+<p align="center">
+	<img src="https://img.shields.io/badge/status-early_development-orange" alt="Status: early development"/>
+	<img src="https://img.shields.io/badge/core-Rust-b7410e?logo=rust" alt="Core: Rust"/>
+	<img src="https://img.shields.io/badge/platform-Windows_|_Linux-blue" alt="Platforms: Windows, Linux"/>
+</p>
+
+---
+
+Lampadion is a cross-platform input layer that sits between your keyboard and your applications. It lets you type characters an ordinary keyboard cannot produce: diacritics, letters of historical scripts, phonetic symbols, mathematical alphabets and thousands of others.
+
+Ænglisċ sprǣċ · Français · Română · Tiếng Việt · Hànyǔ Pīnyīn · Ελληνική γλώσσα · Словѣньскъ ѩꙁыкъ · Қазақ тілі · ᚹᛟᛞᛁᚾᛊ᛫ᚱᚢᚾᛟ · 𐐔𐐯𐑅𐐨𐑉𐐯𐐻
+
+## What it can do
+
+- **Key bindings per layout set.** The same gesture can give different results in Latin and Cyrillic layouts, with left and right modifiers treated separately.
+- **Compose.** Type a sequence, get a character: `AE` → `Æ`, `TH` → `Þ`, `ІѦ` → `Ѩ`, `ⰦⰤ` → `Ⱙ`.
+- **Unicode composition.** A base character plus a combining mark becomes a precomposed character where one exists (`A` + acute → `Á`), and stays a sequence where it does not.
+- **Input modes for scripts.** Runic, Glagolitic, Old Turkic, Phoenician, Deseret, IPA and many more are planned.
+- **Language-specific modes.** Telex/VNI-style input for Vietnamese, Jarai and Hànyǔ Pīnyīn.
+- **Glyph variations.** `A` → `ᴬ` `𝐀` `𝔄` `𝕬` `Ⓐ` `🅰` and so on.
+- **Several representations.** The character itself, an HTML entity, a numeric reference or a $\LaTeX$ command.
+- **Symbol search.** Find a character by a full name or an abbreviation: `oe tur str` → `ꭂ`.
+- **Custom layouts and extensions.** Your own bindings, sequences, keyboard layouts and mods.
+
+
+## Status
+
+Lampadion is in early development. The architecture and the character database format are still being designed, so there is no stable release yet.
