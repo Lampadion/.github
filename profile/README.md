@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="https://github.com/Lampadion/Graphics/raw/refs/heads/main/icons/app/lampadion.svg" width="96"/>
-</p>
-
 <h1 align="center">Lampadion</h1>
 
 <p align="center">
