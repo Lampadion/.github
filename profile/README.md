@@ -32,3 +32,11 @@ Lampadion is a cross-platform input layer that sits between your keyboard and yo
 ## Status
 
 Lampadion is in early development. The architecture and the character database format are still being designed, so there is no stable release yet.
+
+## Community
+
+- [Code of Conduct](https://github.com/Lampadion/.github/blob/main/CODE_OF_CONDUCT.md)
+- [Terms of Use](https://github.com/Lampadion/.github/blob/main/TERMS_OF_USE.md)
+- [Contributing](https://github.com/Lampadion/Core/blob/main/CONTRIBUTING.md)
+- [Security](https://github.com/Lampadion/Core/blob/main/SECURITY.md)
+- [Support](https://github.com/Lampadion/Core/blob/main/SUPPORT.md)
