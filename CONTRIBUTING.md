@@ -1,6 +1,8 @@
+[ [ru-RU](docs/repo/ru-RU/CONTRIBUTING.md) ]
+
 # Contributing to Lampadion
 
-Thank you for your interest in Lampadion. The project is in early development, so this guide is a draft and will grow over time. For now it covers licensing of contributions and the tools used for development, building and releasing.
+Thank you for your interest in Lampadion. This guide covers licensing of contributions, issue reporting, data and localization conventions, and the tools used for development, building, and releasing.
 
 ## Licensing of contributions
 
@@ -14,7 +16,7 @@ By submitting a contribution, you agree to license it under `MPL-2.0`, under the
 
 If your contribution must remain under a different license (for example, because it includes third-party code or data), the following applies:
 
-1. The proposed license must be compatible with `MPL-2.0` and the project's licensing requirements. The maintainers evaluate compatibility and approve exceptions on a case-by-case basis.
+1. The proposed license must be compatible with `MPL-2.0` and the project’s licensing requirements. The maintainers evaluate compatibility and approve exceptions on a case-by-case basis.
 2. State the license explicitly in the description of your pull request.
 3. Record it in the REUSE metadata, either in the file headers or in `REUSE.toml`, by adding **new** entries for your files with paths relative to `REUSE.toml`. Do not change entries that cover other files.
 4. Add the corresponding license text to the `LICENSES/` directory. The `reuse download <SPDX-ID>` command does this for most licenses.
@@ -40,6 +42,67 @@ Preserve existing copyright notices. Add additional copyright notices when requi
 Files that cannot contain comments, such as images and fonts, must be covered by an entry in `REUSE.toml` instead.
 
 The `reuse lint` check described below must pass.
+
+## Issues
+
+Issues are used for bug reports, proposals, technical investigations, data questions, and discussions around architecture, schemas, or environments.
+
+### Before opening an issue
+
+* Search existing issues and open pull requests first to see if the topic is already covered or in progress.
+* Pick the issue type that best fits the work so tasks are easier to triage and maintain.
+* Follow the [Code of Conduct](CODE_OF_CONDUCT.md). Disagreements over spelling, language names, or character sets are settled through sources and standards rather than judgements about communities or languages.
+
+### Issue types
+
+* **Bug:** An unexpected problem or incorrect behavior.
+* **Feature:** A request or idea for new functionality, an input domain, a mode, or a capability.
+* **Enhancement:** An improvement or extension of existing functionality.
+* **Research:** An investigation or technical exploration to evaluate approaches, technologies, formats, or solutions.
+* **Refactoring:** Restructuring or improving existing code or schemas without changing externally observable behavior.
+* **Maintenance:** Routine technical upkeep, including dependency updates, repository infrastructure maintenance, and compatibility adjustments.
+* **Compatibility:** Ensuring correct operation across supported platforms, environments, versions, and external dependencies or standards.
+* **Task:** A specific piece of work that does not fall under the other types.
+
+### What to include
+
+* For **Bug** reports (and **Compatibility** issues where applicable), provide enough information to reproduce the problem: OS and environment details, version or commit, reproduction steps, and expected versus actual behavior. For issues involving character entry, layouts, Compose, or IME modes, also include the target character or sequence, keys pressed, active layout or mode, and a reference or standard when reporting an incorrect rule or character.
+* For **Feature**, **Enhancement**, **Research**, **Refactoring**, **Maintenance**, and **Task**, describe the goal, context, and expected outcome. For new input domains, IME modes, RON schema changes, extension formats, or major architectural changes, open an issue to discuss the approach before working on a large pull request.
+
+### What not to post in issues
+
+* **Do not report security vulnerabilities in public issues.** Follow the instructions in [SECURITY.md](SECURITY.md).
+* **Do not ask for help with game cheats, anti-cheat or security circumvention, or automation that violates third-party service rules.** Such requests may be closed without support in accordance with the [Terms of Use](TERMS_OF_USE.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
+* **Do not use issues to report Code of Conduct violations.** Use the private reporting channels described in [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+## Data, schemas, layouts, and localization
+
+In Lampadion, character sets, entries, layouts, input rules, and localization are largely data-driven rather than hardcoded into the core logic.
+
+### Character sets and entries (`RON`)
+
+* Define character sets (`CharacterSet`), entries (`CharacterEntry`), context-specific derived entries (`PhantomEntry` using `of` and `overrides`), and expanded or grouped definitions such as `MatrixEntry` and `GroupEntry` in RON.
+* Declare identifier schemas in `id_schema.schemas` on the parent `CharacterSet` and select them on entries via `id_schema`. Keep `RegistryStrID` and `DeclarativeID` values consistent with the active schema.
+* Do not duplicate facts already provided by Unicode and ICU (such as official names, categories, scripts, blocks, or case mappings).
+* Express structural relationships between characters (`VariationOf`, `DerivedFrom`, `ComposedFrom`, `EquivalentTo`, `RelatedTo`) through `relations` and declarative identifier segments without introducing cycles.
+* Discuss changes to set schemas or override/patch semantics in an issue before opening a large pull request.
+
+### Layouts, Compose, and IME modes
+
+* Keep system layouts, Lampadion virtual layouts, physical or logical keys (`Key(...)`), modifiers, and produced text distinct.
+* Place bindings and sequences under the appropriate `Mode(...)` (`Default`, `Domain(...)`, `IME(...)`, `Compose`). For `Compose` and `IME` modes, verify behavior across incremental keystrokes, sequence boundaries, case rules, and `display_sequence` when the GUI representation differs from the input sequence.
+
+### Localization (`.ftl`)
+
+* Place localized names, domain metadata (`DOMAIN-label`, `DOMAIN-description`), naming patterns (`default-pattern-*`, `NAMESPACE-pattern-*`), and entry overrides in Project Fluent (`.ftl`) files.
+* Prefer naming patterns and identifier segment variables (`$case`, `$type`, `$name`, and other schema segments) where applicable, using `ENTRY-IDENTIFIER` and `NAMESPACE-ENTRY-IDENTIFIER` entries (along with `.preview`, `.tag`, and `.meaning` attributes) for overrides and context-specific details.
+* Keep message keys, attributes, segment variables, and helpers such as `CAPITALIZE()` and `-adj-sk()` consistent across locales.
+
+### Sources and checks before submitting
+
+* Base data and rules on authoritative sources—such as Unicode standards, script specifications, grammars, dictionaries, and established conventions—following the guidance on orthography and sensitive symbols in [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+* Cover new files with REUSE metadata (SPDX headers or entries in `REUSE.toml`) so `reuse lint` passes.
+* Run the repository tests and validation checks for schemas, data, and localization before submitting a pull request.
 
 ## Development, build and release tooling
 
