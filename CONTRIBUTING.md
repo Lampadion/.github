@@ -43,6 +43,18 @@ Files that cannot contain comments, such as images and fonts, must be covered by
 
 The `reuse lint` check described below must pass.
 
+## Generative AI and AI-assisted contributions
+
+Lampadion permits the use of generative AI as a development aid, but a contribution must remain the work of a responsible human contributor. AI tools do not replace the contributor's understanding, judgement, or responsibility.
+
+* **AI-assisted development is permitted.** Contributors may use AI tools to explore approaches, discuss architecture, generate or revise code, write tests and documentation, and assist with other development tasks.
+* **Understand and review your contributions.** You are responsible for every change you submit, regardless of how it was produced. You must understand the code, review it critically, verify that it fits the project's architecture and conventions, and test it appropriately. Be prepared to explain your implementation and the reasoning behind it.
+* **Unreviewed, autonomous code generation (“Vibecoding”) is not accepted.** Submitting code produced by an AI system without meaningful human direction, understanding, and review is not an acceptable contribution. Merely prompting a model, accepting its output, and submitting the result does not meet the project's contribution standards.
+* **Verify AI-provided information.** Treat generated code, explanations, citations, and recommendations as untrusted until independently checked. Contributors must verify factual claims, external sources, dependencies, and licensing compatibility rather than relying on an AI tool's assurances.
+* **No AI-generated media.** Media assets created using generative AI, including illustrations, graphics, audio, and video, are not accepted as project contributions.
+
+The contributor remains responsible for the legality, quality, security, correctness, and maintainability of every submitted contribution. AI assistance does not transfer that responsibility to the tool or its provider.
+
 ## Issues
 
 Issues are used for bug reports, proposals, technical investigations, data questions, and discussions around architecture, schemas, or environments.
