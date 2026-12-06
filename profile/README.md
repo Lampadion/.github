@@ -40,3 +40,18 @@ Lampadion is in early development. The architecture and the character database f
 - [Contributing](https://github.com/Lampadion/Core/blob/main/CONTRIBUTING.md)
 - [Security](https://github.com/Lampadion/Core/blob/main/SECURITY.md)
 - [Support](https://github.com/Lampadion/Core/blob/main/SUPPORT.md)
+
+## Organization
+
+Lampadion is an independent project organization under [@NKARDAZ](https://github.com/NKARDAZ), which serves as the parent organization for a broader portfolio of software projects.
+
+The organization maintains its own repositories, development workflows and project management structure while remaining part of the NKARDAZ ecosystem.
+
+### Project Management
+
+Lampadion is part of the **NKARDAZ Development Portfolio**.
+
+- **Portfolio-level management:** [Lampadion — Project Overview](https://github.com/NKARDAZ/.github/issues/1) tracks the project’s overall status, strategic priorities, current focus and major milestones.
+- **Project-level management:** Lampadion’s dedicated [GitHub Projects](https://github.com/orgs/Lampadion/projects) and repositories manage development tasks, features, research, issues and implementation milestones.
+
+The portfolio-level entry provides a high-level overview of the project rather than duplicating its development backlog.
