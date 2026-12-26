@@ -11,20 +11,7 @@ exclude = [
   "CHANGELOG.md",
   "LICENSES/**",
 ]
-disable = ["MD041"]# First line in file should be a top-level heading
-
-
-[per-file-ignores]
-"README.md" = [
-  "MD033", # Inline HTML
-]
-"docs/repository/*.md" = [
-  "MD033", # Inline HTML
-  "MD013", # Line length
-]
-"docs/**/*.md" = [
-  "MD013", # Line length
-]
+disable = ["MD041", "MD033"]
 
 [MD013]
 line-length = 80
